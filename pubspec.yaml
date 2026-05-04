@@ -21,4 +21,3 @@ flutter:
         pluginClass: FlutterQuickVideoEncoderPlugin
       macos:
         pluginClass: FlutterQuickVideoEncoderPlugin
-

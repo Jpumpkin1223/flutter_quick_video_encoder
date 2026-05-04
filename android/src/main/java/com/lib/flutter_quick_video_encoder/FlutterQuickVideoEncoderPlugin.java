@@ -142,7 +142,7 @@ public class FlutterQuickVideoEncoderPlugin implements
                             result.error("UnsupportedColorFormat", "COLOR_FormatYUV420Flexible is not supported", null);
                             return;
                         }
-                            
+
                         // Video format
                         Log.i(TAG, "calling MediaFormat.createVideoFormat()");
                         MediaFormat videoFormat = MediaFormat.createVideoFormat("video/avc", width, height);
@@ -152,7 +152,7 @@ public class FlutterQuickVideoEncoderPlugin implements
                         videoFormat.setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, 1);
                         //videoFormat.setInteger(MediaFormat.KEY_LATENCY, 1);
 
-                        
+
                         // Video encoder
                         mVideoEncoder = MediaCodec.createEncoderByType("video/avc");
                         Log.i(TAG, "calling mVideoEncoder.configure()");
@@ -283,7 +283,7 @@ public class FlutterQuickVideoEncoderPlugin implements
     private void stopProcessingThread() throws InterruptedException {
         if (processingThread != null && processingThread.isAlive()) {
             inputQueue.put(new InputData(InputData.DataType.STOP, null));
-            processingThread.join(); 
+            processingThread.join();
         }
     }
 
@@ -597,7 +597,7 @@ public class FlutterQuickVideoEncoderPlugin implements
                 if (!endOfStream) {
                     break; // Exit the loop if not EOS
                 }
-            } 
+            }
             else if (encoderStatus == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED)
             {
                 MediaFormat newFormat = encoder.getOutputFormat();
@@ -618,8 +618,8 @@ public class FlutterQuickVideoEncoderPlugin implements
             {
                 // Ignore unexpected status.
                 Log.e(TAG, "encoderStatus < 0");
-            } 
-            else 
+            }
+            else
             {
                 ByteBuffer encodedData = encoder.getOutputBuffer(encoderStatus);
                 if (encodedData == null) {

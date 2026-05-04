@@ -36,7 +36,7 @@ await FlutterQuickVideoEncoder.setup(
 for(int i = 0; i < frameCount; i++) {
     Uint8List rgba = _renderVideoFrame(i);  // your video function
     Uint8List pcm = _renderAudioFrame(i); // your audio function
-    await FlutterQuickVideoEncoder.appendVideoFrame(rgba); 
+    await FlutterQuickVideoEncoder.appendVideoFrame(rgba);
     await FlutterQuickVideoEncoder.appendAudioFrame(pcm);
 }
 await FlutterQuickVideoEncoder.finish();
@@ -47,10 +47,10 @@ await FlutterQuickVideoEncoder.finish();
 Enable the platforms you need.
 
 ```
-cd ./example                      
-flutter config --enable-macos-desktop                                                      
-flutter config --enable-android 
-flutter config --enable-ios 
+cd ./example
+flutter config --enable-macos-desktop
+flutter config --enable-android
+flutter config --enable-ios
 flutter create .
 flutter run
 ```
@@ -131,6 +131,3 @@ class _MyWidgetState extends State<MyWidget> {
   }
 }
 ```
-
-
-
